@@ -1,0 +1,45 @@
+{
+  "name": "react-ts-dropdown-search-tailwind",
+  "version": "1.0.0",
+  "description": "A lightweight, searchable dropdown component for React using Tailwind CSS and TypeScript.",
+   "license": "MIT",
+  "author": "Shamim Hasnain",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shadid06/react-ts-dropdown-search-tailwind.git"
+  },
+  "main": "dist/ReactTsDropdownSearchTailwind.js",
+  "type": "module",
+  "module": "dist/ReactTsDropdownSearchTailwind.js",
+  "types": "dist/ReactTsDropdownSearchTailwind.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "keywords": [
+    "react",
+    "dropdown",
+    "search",
+    "tailwind",
+    "ts",
+    "typescript",
+    "ui",
+    "component",
+   "dropdown-search-tailwind",
+   "select-dropdown-tailwind",
+   "select"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.6",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "lucide-react": "^0.554.0"
+  }
+}
