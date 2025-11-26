@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 
 export interface DropdownOption {
   value: string;
@@ -10,15 +10,15 @@ export interface DropdownOption {
 
 interface DropDownSearchProps {
   options: DropdownOption[];
-  value?: DropdownOption;
-  onChange?: (value: DropdownOption) => void;
+  value?: DropdownOption | null;
+  onChange?: (value: DropdownOption | null) => void;
   placeholder?: string;
   headerPlaceholder?: string;
   className?: string;
   error?: string;
 }
 
-const ReactTsDropdownSearchTailwind: React.FC<DropDownSearchProps> = ({
+const DropDownSearch: React.FC<DropDownSearchProps> = ({
   options,
   value,
   onChange,
@@ -50,7 +50,7 @@ const ReactTsDropdownSearchTailwind: React.FC<DropDownSearchProps> = ({
 
   // Update selectedOption if parent value changes
   useEffect(() => {
-    if (value) setSelectedOption(value);
+    setSelectedOption(value || null);
   }, [value]);
 
   // Filter options by search term
@@ -67,18 +67,34 @@ const ReactTsDropdownSearchTailwind: React.FC<DropDownSearchProps> = ({
     setIsDropdownOpen(false);
   };
 
+  const handleClear = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedOption(null);
+    onChange?.(null);
+    setSearchTerm("");
+  };
+
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       {/* Button */}
       <button
         type="button"
-        className={`flex items-center border-gray-10 hover:border-primary-main gap-2 lg:w-64 md:w-52 w-44 h-10 px-3 rounded-md border-[1px]  transition-colors  bg-white text-subtextTextColor`}
+        className={`flex items-center border-gray-10 hover:border-primary-main gap-2 lg:w-64 md:w-52 w-44 h-10 px-3 rounded-md border-[1px]  transition-colors  bg-white text-subtextTextColor relative`}
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
       >
         <Search className="h-4 w-4 text-subtextTextColor" />
-        <span className="truncate text-sm">
+        <span className="truncate text-sm pr-6">
           {selectedOption ? selectedOption.label : headerPlaceholder}
         </span>
+        {selectedOption && (
+          <div
+            role="button"
+            onClick={handleClear}
+            className="absolute right-2 p-1 hover:bg-gray-100 rounded-full"
+          >
+            <X className="h-3 w-3 text-subtextTextColor" />
+          </div>
+        )}
       </button>
 
       {/* Dropdown */}
@@ -124,4 +140,4 @@ const ReactTsDropdownSearchTailwind: React.FC<DropDownSearchProps> = ({
   );
 };
 
-export default ReactTsDropdownSearchTailwind;
+export default DropDownSearch;
